@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHER NIGHT - H3YSTUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at center,#ffffff22,#000 70%);
+  animation:pulse 4s infinite;
+  z-index:-2;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:0.3}
+  50%{opacity:0.8}
+}
+
+/* GIF FULL BACKGROUND + SYNC EFFECT */
+.bg-gif{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  z-index:-5;
+  opacity:0.6;
+  filter:grayscale(1) contrast(1.4) brightness(0.6);
+  animation:zoomMove 12s infinite alternate ease-in-out, flashBeat 1.2s infinite;
+}
+
+/* SLOW ZOOM */
+@keyframes zoomMove{
+  0%{transform:scale(1)}
+  100%{transform:scale(1.1)}
+}
+
+/* SYNC FLASH EFFECT (SIMULASI BEAT) */
+@keyframes flashBeat{
+  0%,100%{filter:grayscale(1) brightness(0.6) contrast(1.4)}
+  50%{filter:grayscale(1) brightness(1) contrast(1.6)}
+}
+
+@keyframes zoomMove{
+  0%{transform:scale(1)}
+  100%{transform:scale(1.08)}
+}
+
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at center, transparent 30%, #000 95%);
+  z-index:-2;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:100px 20px 60px;
+  max-width:900px;
+  margin:auto;
+}
+
+h1{
+  font-size:clamp(3rem,8vw,5rem);
+  font-weight:800;
+  margin-top:15px;
+  text-shadow:0 0 20px #fff;
+}
+
+.subtitle{
+  opacity:0.6;
+  margin-top:10px;
+  margin-bottom:30px;
+  font-size:1rem;
+}
+
+.logo{
+  width:110px;
+  border-radius:20px;
+  box-shadow:0 0 20px #fff;
+}
+
+/* BUTTON AREA */
+.buttons{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+
+/* MAIN BUTTON (JOIN MAP) */
+.btn-main{
+  width:100%;
+  max-width:320px;
+  padding:16px;
+  font-size:1.1rem;
+  border-radius:40px;
+  text-decoration:none;
+  text-align:center;
+  color:black;
+  background:white;
+  font-weight:700;
+  box-shadow:0 0 25px #fff;
+  transition:0.3s;
+}
+
+.btn-main:hover{
+  transform:scale(1.08);
+  background:black;
+  color:white;
+}
+
+/* SECOND BUTTON */
+.btn{
+  width:100%;
+  max-width:260px;
+  padding:12px;
+  border-radius:30px;
+  text-decoration:none;
+  color:white;
+  border:1px solid #ffffff55;
+  text-align:center;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:white;
+  color:black;
+}
+
+footer{
+  text-align:center;
+  padding:30px 20px;
+  opacity:0.4;
+  font-size:0.9rem;
+}
+
+/* CURSOR */
+.cursor-light{
+  position:fixed;
+  width:200px;
+  height:200px;
+  background:radial-gradient(circle,#ffffff55,transparent 70%);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:-1;
+}
+
+</style>
+</head>
+
+<body>
+
+<img src="Hey_GIF.gif.gif" class="bg-gif" alt="background">
+<div class="overlay"></div>
+<div class="cursor-light" id="light"></div>
+
+<header>
+
+<img src="logo1.png" class="logo" alt="logo">
+
+<h1>ATHER NIGHT</h1>
+<p class="subtitle">ROBLOX CLUB EXPERIENCE</p>
+
+
+<div class="buttons">
+<a class="btn-main" href="https://www.roblox.com/id/games/91664873703334/ATHER-NIGHT" target="_blank">🎮 JOIN MAP</a>
+
+<a class="btn" href="https://discord.gg/n4TBUWaDq8">💬 DISCORD</a>
+<a class="btn" href="https://www.tiktok.com/@h3ystudioo" target="_blank">📷 TIKTOK</a>
+<a class="btn" href="https://www.roblox.com/share/g/1068327648">👥KOMUNITAS</a>
+<a class="btn" href="https://bagibagi.co/h3ystudio">💸 BAGIBAGI</a>
+</div>
+
+</header>
+
+<footer>© 2025 - ATHER NIGHT</footer>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("mousemove",e=>{
+  const light=document.getElementById("light");
+  light.style.left=e.clientX+"px";
+  light.style.top=e.clientY+"px";
+});
+</script>
+
+</body>
+</html>
